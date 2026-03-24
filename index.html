@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UMAIRI — Pakistan Ka Fakhar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;900&family=Permanent+Marker&family=Bangers&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --cream: #FDF6EC;
+  --warm-white: #FAF3E8;
+  --sand: #E8DBC5;
+  --caramel: #C4956A;
+  --rich-brown: #6B3F23;
+  --deep-espresso: #3A1F0B;
+  --terracotta: #C45D3E;
+  --burnt-orange: #D4764E;
+  --sage: #8FA67A;
+  --deep-sage: #5C7A4A;
+  --soft-gold: #D4A853;
+  --warm-gray: #8C8078;
+  --light-border: rgba(107,63,35,0.08);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--deep-espresso);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--caramel); border-radius: 4px; }
+
+/* ==================== HERO ==================== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  padding: 2rem;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(196,93,62,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 70%, rgba(212,168,83,0.06) 0%, transparent 50%),
+    linear-gradient(180deg, #FDF6EC 0%, #F5EBDA 100%);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(transparent, var(--cream));
+  pointer-events: none;
+}
+
+.crown {
+  font-size: 4rem;
+  animation: float 3s ease-in-out infinite;
+  margin-bottom: 0.5rem;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+}
+
+.hero-photo {
+  width: clamp(180px, 28vw, 280px);
+  height: clamp(180px, 28vw, 280px);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  border: 5px solid var(--soft-gold);
+  box-shadow:
+    0 0 0 12px rgba(212,168,83,0.1),
+    0 20px 60px rgba(58,31,11,0.12);
+  margin-top: 1rem;
+  animation: heroIn 1.2s 0.2s ease-out both;
+  transition: transform 0.4s ease;
+}
+
+.hero-photo:hover {
+  transform: scale(1.04) rotate(1deg);
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(4rem, 12vw, 9rem);
+  letter-spacing: 0.06em;
+  line-height: 0.9;
+  position: relative;
+  margin-top: 1.2rem;
+  animation: heroIn 1s ease-out both;
+}
+
+.hero-title span {
+  background: linear-gradient(135deg, var(--rich-brown), var(--terracotta), var(--soft-gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes heroIn {
+  from { opacity: 0; transform: scale(0.9) translateY(25px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.hero-subtitle {
+  font-family: 'Permanent Marker', cursive;
+  font-size: clamp(1.1rem, 2.8vw, 2rem);
+  color: var(--terracotta);
+  margin-top: 0.8rem;
+  animation: heroIn 1s 0.3s ease-out both;
+}
+
+.hero-tagline {
+  font-size: clamp(0.85rem, 1.5vw, 1.1rem);
+  color: var(--warm-gray);
+  margin-top: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  animation: heroIn 1s 0.6s ease-out both;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  animation: bounce 2s infinite;
+  font-size: 1.3rem;
+  opacity: 0.4;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ==================== MARQUEE ==================== */
+.marquee-wrap {
+  overflow: hidden;
+  background: var(--rich-brown);
+  padding: 0.7rem 0;
+  position: relative;
+  z-index: 2;
+}
+
+.marquee-wrap.alt {
+  background: var(--terracotta);
+}
+
+.marquee {
+  display: flex;
+  white-space: nowrap;
+  animation: scroll 22s linear infinite;
+  font-family: 'Bangers', cursive;
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+  color: var(--cream);
+}
+
+.marquee span {
+  margin: 0 2.5rem;
+}
+
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ==================== JOKES SECTION ==================== */
+.jokes-section {
+  padding: 5rem 2rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.section-label {
+  font-family: 'Permanent Marker', cursive;
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
+  text-align: center;
+  margin-bottom: 3rem;
+  color: var(--rich-brown);
+}
+
+.joke-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-bottom: 2.5rem;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--warm-white);
+  border: 1px solid var(--light-border);
+  box-shadow: 0 4px 30px rgba(58,31,11,0.06);
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
+  min-height: 420px;
+}
+
+.joke-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.joke-card:nth-child(even) {
+  direction: rtl;
+}
+
+.joke-card:nth-child(even) > * {
+  direction: ltr;
+}
+
+.joke-card:hover {
+  box-shadow: 0 12px 50px rgba(58,31,11,0.1);
+}
+
+.joke-img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.joke-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.6s ease;
+}
+
+.joke-card:hover .joke-img-wrap img {
+  transform: scale(1.04);
+}
+
+.joke-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.5rem 3rem;
+  position: relative;
+}
+
+.joke-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 5.5rem;
+  line-height: 1;
+  position: absolute;
+  top: 1rem;
+  right: 2rem;
+  color: var(--sand);
+  opacity: 0.5;
+}
+
+.joke-text {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(1.4rem, 2.3vw, 2rem);
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  position: relative;
+  z-index: 1;
+}
+
+.joke-card:nth-child(1) .joke-text { color: var(--terracotta); }
+.joke-card:nth-child(2) .joke-text { color: var(--deep-sage); }
+.joke-card:nth-child(3) .joke-text { color: var(--rich-brown); }
+.joke-card:nth-child(4) .joke-text { color: var(--burnt-orange); }
+.joke-card:nth-child(5) .joke-text { color: var(--terracotta); }
+.joke-card:nth-child(6) .joke-text { color: var(--deep-sage); }
+.joke-card:nth-child(7) .joke-text { color: var(--rich-brown); }
+
+.joke-emoji {
+  font-size: 2rem;
+  margin-top: 1.2rem;
+}
+
+.joke-content::before {
+  content: '';
+  position: absolute;
+  top: 2rem;
+  left: 3rem;
+  width: 40px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.joke-card:nth-child(1) .joke-content::before { background: var(--terracotta); }
+.joke-card:nth-child(2) .joke-content::before { background: var(--sage); }
+.joke-card:nth-child(3) .joke-content::before { background: var(--soft-gold); }
+.joke-card:nth-child(4) .joke-content::before { background: var(--burnt-orange); }
+.joke-card:nth-child(5) .joke-content::before { background: var(--terracotta); }
+.joke-card:nth-child(6) .joke-content::before { background: var(--sage); }
+.joke-card:nth-child(7) .joke-content::before { background: var(--soft-gold); }
+
+/* ==================== BIG QUOTE SECTION ==================== */
+.big-quote {
+  padding: 6rem 2rem;
+  text-align: center;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(212,168,83,0.08) 0%, transparent 60%),
+    linear-gradient(180deg, var(--cream) 0%, #F0E6D3 50%, var(--cream) 100%);
+}
+
+.big-quote-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  line-height: 1.05;
+  background: linear-gradient(135deg, var(--rich-brown), var(--terracotta));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.big-quote-sub {
+  font-family: 'Permanent Marker', cursive;
+  font-size: clamp(0.9rem, 2vw, 1.4rem);
+  color: var(--caramel);
+  margin-top: 1.2rem;
+}
+
+/* ==================== PHOTO GALLERY ==================== */
+.gallery-section {
+  padding: 4rem 2rem;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.gallery-item {
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 3/4;
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 20px rgba(58,31,11,0.08);
+}
+
+.gallery-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(58,31,11,0.14);
+  z-index: 2;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+.gallery-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 60%, rgba(58,31,11,0.25));
+  pointer-events: none;
+  border-radius: 18px;
+}
+
+/* ==================== EXTRA JOKES ==================== */
+.ticker-section {
+  padding: 4rem 2rem;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.ticker-joke {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  padding: 1.3rem 2rem;
+  margin: 0.8rem auto;
+  max-width: 800px;
+  border-left: 4px solid;
+  text-align: left;
+  background: var(--warm-white);
+  border-radius: 0 14px 14px 0;
+  opacity: 0;
+  transform: translateX(-25px);
+  transition: all 0.5s ease;
+  box-shadow: 0 2px 12px rgba(58,31,11,0.04);
+}
+
+.ticker-joke.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.ticker-joke:nth-child(1) { border-color: var(--terracotta); color: var(--terracotta); }
+.ticker-joke:nth-child(2) { border-color: var(--deep-sage); color: var(--deep-sage); }
+.ticker-joke:nth-child(3) { border-color: var(--caramel); color: var(--rich-brown); }
+.ticker-joke:nth-child(4) { border-color: var(--burnt-orange); color: var(--burnt-orange); }
+.ticker-joke:nth-child(5) { border-color: var(--terracotta); color: var(--terracotta); }
+.ticker-joke:nth-child(6) { border-color: var(--deep-sage); color: var(--deep-sage); }
+.ticker-joke:nth-child(7) { border-color: var(--caramel); color: var(--rich-brown); }
+
+/* ==================== FOOTER ==================== */
+.footer {
+  text-align: center;
+  padding: 4rem 2rem 3rem;
+  border-top: 1px solid var(--sand);
+  position: relative;
+  background: linear-gradient(180deg, var(--cream), #F5EBDA);
+}
+
+.footer-fire {
+  font-size: 2.5rem;
+  animation: float 2s ease-in-out infinite;
+}
+
+.footer-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  background: linear-gradient(135deg, var(--rich-brown), var(--terracotta));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.footer-tag {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 1.1rem;
+  color: var(--caramel);
+  margin-top: 0.3rem;
+}
+
+.footer-note {
+  color: var(--sand);
+  margin-top: 2rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 900px) {
+  .joke-card {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .joke-card:nth-child(even) {
+    direction: ltr;
+  }
+  .joke-img-wrap {
+    height: 350px;
+  }
+  .joke-content {
+    padding: 2rem;
+  }
+  .joke-content::before {
+    left: 2rem;
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .joke-img-wrap {
+    height: 280px;
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+  .joke-content {
+    padding: 1.5rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="crown">👑</div>
+  <img src="photo8.jpeg" alt="Umairi" class="hero-photo">
+  <h1 class="hero-title"><span>UMAIRI</span></h1>
+  <p class="hero-subtitle">"Kam Krda… Pata Lagda"</p>
+  <p class="hero-tagline">Pakistan Ka Fakhar &bull; The Legend &bull; The Myth</p>
+  <div class="scroll-hint">👇</div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>🔥 UMAIRI PAKISTAN KA FAKHAR 🔥</span>
+    <span>👑 KAM KRDA PATA LAGDA 👑</span>
+    <span>💪 HAR LARKI KI JAAN 💪</span>
+    <span>🇵🇰 EXPORT QUALITY 🇵🇰</span>
+    <span>⚡ NATIONAL ASSET ⚡</span>
+    <span>🔥 UMAIRI PAKISTAN KA FAKHAR 🔥</span>
+    <span>👑 KAM KRDA PATA LAGDA 👑</span>
+    <span>💪 HAR LARKI KI JAAN 💪</span>
+    <span>🇵🇰 EXPORT QUALITY 🇵🇰</span>
+    <span>⚡ NATIONAL ASSET ⚡</span>
+  </div>
+</div>
+
+<section class="jokes-section">
+  <h2 class="section-label">Top Umairi Headlines 🗞️</h2>
+
+  <div class="joke-card">
+    <div class="joke-img-wrap"><img src="photo1.jpeg" alt="Umairi" loading="lazy"></div>
+    <div class="joke-content">
+      <span class="joke-number">01</span>
+      <p class="joke-text">"Umairi Kam krda… Pata lagda… Awaam bolti: ZOOM KR K DIKHA"</p>
+      <div class="joke-emoji">🔥🔥🔥</div>
+    </div>
+  </div>
+
+  <div class="joke-card">
+    <div class="joke-img-wrap"><img src="photo2.jpeg" alt="Umairi" loading="lazy"></div>
+    <div class="joke-content">
+      <span class="joke-number">02</span>
+      <p class="joke-text">"Yeh mera fridge ha, yeh mera gas station ha… aur yeh mera Umairi… NATIONAL ASSET ha"</p>
+      <div class="joke-emoji">🏆🇵🇰</div>
+    </div>
+  </div>
+
+  <div class="joke-card">
+    <div class="joke-img-wrap"><img src="photo3.jpeg" alt="Umairi" loading="lazy"></div>
+    <div class="joke-content">
+      <span class="joke-number">03</span>
+      <p class="joke-text">"Umairi tu ja k sab nu des de… mein kisi kol nai o darda"</p>
+      <div class="joke-emoji">💀😂</div>
+    </div>
+  </div>
+
+  <div class="joke-card">
+    <div class="joke-img-wrap"><img src="photo4.jpeg" alt="Umairi" loading="lazy"></div>
+    <div class="joke-content">
+      <span class="joke-number">04</span>
+      <p class="joke-text">"Umairi ko dekh k Pakistani ko Minar-e-Pakistan yaad aa jata ha… History bhi, Geography bhi"</p>
+      <div class="joke-emoji">🏛️💪</div>
+    </div>
+  </div>
+
+  <div class="joke-card">
+    <div class="joke-img-wrap"><img src="photo5.jpeg" alt="Umairi" loading="lazy"></div>
+    <div class="joke-content">
+      <span class="joke-number">05</span>
+      <p class="joke-text">"Umairi har larki ki Jaan… aur har larkay ka depression"</p>
+      <div class="joke-emoji">💔😭</div>
+    </div>
+  </div>
+
+  <div class="joke-card">
+    <div class="joke-img-wrap"><img src="photo6.jpeg" alt="Umairi" loading="lazy"></div>
+    <div class="joke-content">
+      <span class="joke-number">06</span>
+      <p class="joke-text">"Umair bazar se sauda lene gaya… sauda k baghair bhi FULL PACKAGE le aya"</p>
+      <div class="joke-emoji">🛒💣</div>
+    </div>
+  </div>
+
+  <div class="joke-card">
+    <div class="joke-img-wrap"><img src="photo7.jpeg" alt="Umairi" loading="lazy"></div>
+    <div class="joke-content">
+      <span class="joke-number">07</span>
+      <p class="joke-text">"Umairi Pakistan ka FAKHAR ha… Export quality cheez nikli"</p>
+      <div class="joke-emoji">🇵🇰👑</div>
+    </div>
+  </div>
+</section>
+
+<section class="big-quote">
+  <p class="big-quote-text">UMAIRI EK BANDA NAHI… POORI INDUSTRY BAN CHUKA HA</p>
+  <p class="big-quote-sub">— Every Pakistani on the Internet, 2026</p>
+</section>
+
+<section class="gallery-section">
+  <h2 class="section-label">The Gallery 📸</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item"><img src="photo1.jpeg" alt="Umairi" loading="lazy"></div>
+    <div class="gallery-item"><img src="photo2.jpeg" alt="Umairi" loading="lazy"></div>
+    <div class="gallery-item"><img src="photo3.jpeg" alt="Umairi" loading="lazy"></div>
+    <div class="gallery-item"><img src="photo4.jpeg" alt="Umairi" loading="lazy"></div>
+    <div class="gallery-item"><img src="photo5.jpeg" alt="Umairi" loading="lazy"></div>
+    <div class="gallery-item"><img src="photo6.jpeg" alt="Umairi" loading="lazy"></div>
+    <div class="gallery-item"><img src="photo7.jpeg" alt="Umairi" loading="lazy"></div>
+    <div class="gallery-item"><img src="photo8.jpeg" alt="Umairi" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="ticker-section">
+  <h2 class="section-label">Bonus Punchlines 🎤</h2>
+  <div class="ticker-joke">"Umairi ko dekh k log gym join kar rahe hain… 3 din baad sab wapas biryani pe" 🍗</div>
+  <div class="ticker-joke">"Umairi ka naam sunte hi data package khud activate ho jata ha" 📱</div>
+  <div class="ticker-joke">"Umairi ko dekh k PTI, PMLN sab ek ho gaye… pehli dafa qaum UNITE hui" 🤝</div>
+  <div class="ticker-joke">"Umairi trend itna strong… crypto bhi itna stable nahi hota" 📈</div>
+  <div class="ticker-joke">"Umairi ne kuch nahi kiya… logon ne khud imagination se BLOCKBUSTER bana di" 🎬</div>
+  <div class="ticker-joke">"Umairi ko Nobel Prize milna chahiye… itni research kisi ne nahi kari jitni awaam ne is pe kari" 🏅</div>
+  <div class="ticker-joke">"Umairi itna viral… Corona bhi jealous ho gaya" 🦠</div>
+</section>
+
+<div class="marquee-wrap alt">
+  <div class="marquee">
+    <span>🔥 KAM KRDA PATA LAGDA 🔥</span>
+    <span>👑 LEGEND OF PAKISTAN 👑</span>
+    <span>💪 CONFIDENCE > EVERYTHING 💪</span>
+    <span>🇵🇰 UMAIRI ZINDABAD 🇵🇰</span>
+    <span>⚡ 7 MINUTE 11 SECOND ⚡</span>
+    <span>🔥 KAM KRDA PATA LAGDA 🔥</span>
+    <span>👑 LEGEND OF PAKISTAN 👑</span>
+    <span>💪 CONFIDENCE > EVERYTHING 💪</span>
+    <span>🇵🇰 UMAIRI ZINDABAD 🇵🇰</span>
+    <span>⚡ 7 MINUTE 11 SECOND ⚡</span>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-fire">🔥</div>
+  <h2 class="footer-name">UMAIRI</h2>
+  <p class="footer-tag">The Man. The Myth. The Meme.</p>
+  <p class="footer-note">This is a fan/meme page. No cap. Just vibes. 🇵🇰</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.joke-card, .ticker-joke').forEach(el => {
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
